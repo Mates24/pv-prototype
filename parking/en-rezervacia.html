@@ -229,7 +229,11 @@
 	const render = () => {
 		const s = new Date( st.from + 'T' + st.fromT ), e = new Date( st.to + 'T' + st.toT );
 		const bad = ! ( e - s > 0 ), days = bad ? 0 : P.days( s, e ), summer = P.isSummer( s );
-		const per = bad ? 0 : P.price( days, summer );
+		// Whole days plus started hours, each a 24th of what the next day adds (owner 2026-11-29).
+		let full = bad ? 0 : Math.max( 1, Math.floor( ( e - s ) / 86400000 ) ), hrs = bad || e - s < 86400000 ? 0 : Math.ceil( ( e - s - full * 86400000 ) / 3600000 );
+		if ( hrs === 24 ) { full++; hrs = 0; }
+		const per = bad ? 0 : P.price( full, summer ) + Math.round( ( P.price( full + 1, summer ) - P.price( full, summer ) ) * hrs / 24 * 100 ) / 100;
+		const span = bad ? '' : P.dl( full ) + ( hrs ? ' and ' + hrs + ' h' : '' );
 		$( 'dateErr' ).hidden = ! bad;
 		$( 'carN' ).textContent = st.cars.length;
 		$( 'carMinus' ).disabled = st.cars.length < 2;
@@ -240,8 +244,8 @@
 
 		const park = per * st.cars.length;
 		const vipN = st.cars.filter( ( c ) => c.vip ).length;
-		const vip = vipN * 5 * days;
-		let lines = row( `Parking · ${ bad ? '— days' : P.dl( days ) }${ st.cars.length > 1 ? ' × ' + st.cars.length + ' cars' : '' }`, bad ? '—' : P.eur( park ) );
+		const vip = Math.round( vipN * 5 * ( full + hrs / 24 ) * 100 ) / 100;
+		let lines = row( `Parking · ${ bad ? '— days' : span }${ st.cars.length > 1 ? ' × ' + st.cars.length + ' cars' : '' }`, bad ? '—' : P.eur( park ) );
 		lines += row( 'Shuttle to the airport and back', 'free', 'var(--green)' );
 		if ( vip ) lines += row( `Covered VIP${ vipN > 1 ? ' × ' + vipN : '' }`, P.eur( vip ) );
 		let ex = 0;
