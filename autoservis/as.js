@@ -479,7 +479,7 @@ document.querySelectorAll( '.art a.wp-block-button__link:not([href])' ).forEach(
 	box.innerHTML = '<div class="pvpop__card"><button type="button" class="pvpop__x" data-close aria-label="Zavrieť"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>' +
 		'<div class="pvpop__badge" aria-hidden="true"><b>+500</b><span>bodov</span></div>' +
 		'<div class="pvpop__body"><h2 class="pvpop__h" id="pvpop-h">Zaregistrujte sa a získajte 500 bodov</h2>' +
-		'<p class="pvpop__t">Za každé zaplatené 1 € dostanete 10 bodov, 1 000 bodov = 10 € zľava na servis.<br>Na narodeniny vám pošleme 1 500 bodov a pripomenieme STK aj servisnú prehliadku.</p>' +
+		'<p class="pvpop__t">Za každé zaplatené 1 € dostanete 5 bodov, 1 000 bodov = 10 € zľava na servis.<br>Na narodeniny vám pošleme 1 500 bodov a pripomenieme STK aj servisnú prehliadku.</p>' +
 		'<div class="pvpop__acts"><a class="btn btn-red" href="moj-ucet.html" data-go>Zaregistrovať sa</a><button type="button" class="pvpop__later" data-close>Teraz nie</button></div></div></div>';
 	document.body.appendChild( box );
 	var remember = function () {
